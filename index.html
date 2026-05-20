@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediNova AI Medical Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-loader" id="appLoader" aria-hidden="true">
+      <div class="loader-mark">+</div>
+      <div>
+        <strong>Preparing MediNova</strong>
+      <span>Loading safe healthcare assistant...</span>
+      </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">+</div>
+        <div>
+          <span>MediNova</span>
+          <small>Responsible AI Care</small>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Primary navigation">
+        <button class="nav-link active" data-section="home"><span>HN</span> Home</button>
+        <button class="nav-link" data-section="symptoms"><span>SC</span> Symptom Checker</button>
+        <button class="nav-link" data-section="reports"><span>RA</span> Medical Report Analyzer</button>
+        <button class="nav-link" data-section="chatbot"><span>AI</span> AI Chatbot</button>
+        <button class="nav-link" data-section="emergency"><span>ER</span> Emergency Alerts</button>
+        <button class="nav-link" data-section="about"><span>AB</span> About</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <strong>Safety First</strong>
+        <p>Educational support only. Always contact a qualified clinician for personal medical advice.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <p class="eyebrow">AI Medical Assistant Dashboard</p>
+          <h1>Safe health guidance, simplified.</h1>
+        </div>
+        <div class="topbar-status" aria-label="Application safety status">
+          <span class="live-dot"></span>
+          Safety Active
+        </div>
+        <a class="emergency-pill" href="#emergency" data-section-link="emergency">Emergency Help</a>
+      </header>
+
+      <section class="page-section active" id="home">
+        <div class="hero-panel glass-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">AI healthcare assistant</p>
+            <h2>Professional medical support interface for reports, symptoms, and patient questions.</h2>
+            <p>MediNova combines clear educational responses, report summarization, image upload previews, and emergency red-flag detection in one beginner-friendly dashboard.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-section-link="chatbot">Start AI Chat</button>
+              <button class="secondary-btn" data-section-link="reports">Analyze Report</button>
+            </div>
+            <div class="safety-ribbon">
+              <span>Educational use only</span>
+              <span>Not a doctor replacement</span>
+              <span>Local preview privacy</span>
+            </div>
+          </div>
+          <div class="vitals-card" aria-label="Dashboard vitals summary">
+            <div class="pulse-ring"></div>
+            <div class="heartbeat-line"></div>
+            <span>Patient Safety Score</span>
+            <strong>98%</strong>
+            <p>Built-in disclaimers, uncertainty handling, and emergency warning checks.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="metric-card">
+            <span class="metric-icon">AI</span>
+            <h3>Chatbot Demo</h3>
+            <p>Patient-friendly educational answers with a typing animation and disclaimer.</p>
+          </article>
+          <article class="metric-card delay-1">
+            <span class="metric-icon">PDF</span>
+            <h3>Report Analyzer</h3>
+            <p>Upload report images or PDFs, preview files, and generate plain-language summaries.</p>
+          </article>
+          <article class="metric-card delay-2">
+            <span class="metric-icon">IMG</span>
+            <h3>Image Workflow</h3>
+            <p>Preview skin or medical images with a careful placeholder analysis output.</p>
+          </article>
+          <article class="metric-card delay-3">
+            <span class="metric-icon">ER</span>
+            <h3>Red-Flag Alerts</h3>
+            <p>Detects chest pain, breathing difficulty, severe bleeding, unconsciousness, and stroke symptoms.</p>
+          </article>
+        </div>
+
+        <div class="demo-strip glass-panel">
+          <div>
+            <p class="eyebrow">2:45 Demo Presentation</p>
+            <strong>Recommended walkthrough path</strong>
+            <p>Dashboard overview, chatbot question, symptom check, emergency alert, report upload, and AI workflow explanation.</p>
+          </div>
+          <button class="glow-btn" id="demoGuideBtn" type="button">Open Demo Guide</button>
+        </div>
+      </section>
+
+      <section class="page-section" id="symptoms">
+        <div class="section-heading">
+          <p class="eyebrow">Symptom Checker</p>
+          <h2>Educational triage guidance</h2>
+          <p>Enter symptoms in everyday language. The tool gives general suggestions and flags urgent warning signs.</p>
+        </div>
+        <div class="two-column">
+          <form class="glass-panel form-card" id="symptomForm">
+            <label for="symptomInput">Describe symptoms</label>
+            <textarea id="symptomInput" rows="8" placeholder="Example: fever, cough, headache for two days"></textarea>
+            <button class="primary-btn" type="submit">Check Symptoms</button>
+            <p class="notice">This is not a diagnosis. It is educational guidance for deciding what to discuss with a clinician.</p>
+          </form>
+          <div class="result-card glass-panel" id="symptomResult">
+            <span class="status-dot"></span>
+            <h3>Suggestions will appear here</h3>
+            <p>Include duration, severity, age group, and any known conditions for clearer educational suggestions.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="reports">
+        <div class="section-heading">
+          <p class="eyebrow">Medical Report Analyzer</p>
+          <h2>Upload workflow for reports and images</h2>
+          <p>Preview a PDF, lab report image, or skin image and receive a careful placeholder summary for educational use.</p>
+        </div>
+        <div class="upload-grid">
+          <div class="glass-panel upload-card">
+            <div class="upload-header">
+              <span>PDF</span>
+              <div>
+                <h3>Report Upload</h3>
+                <p>PDF, PNG, JPG, or JPEG</p>
+              </div>
+            </div>
+            <label class="drop-zone" for="reportUpload">
+              <input id="reportUpload" type="file" accept=".pdf,image/png,image/jpeg">
+              <strong>Drop or select a medical report</strong>
+              <small>Your file stays in this browser experience and is not sent to a server.</small>
+            </label>
+            <div class="preview-box" id="reportPreview">No report uploaded yet.</div>
+            <button class="secondary-btn full-width" id="summarizeReportBtn">Summarize Report</button>
+            <div class="analysis-output" id="reportSummary">
+              <strong>Plain-language summary</strong>
+              <p>Upload a report to generate a beginner-friendly educational summary.</p>
+            </div>
+          </div>
+
+          <div class="glass-panel upload-card">
+            <div class="upload-header">
+              <span>IMG</span>
+              <div>
+                <h3>Medical Image Upload</h3>
+                <p>Skin photos or report images</p>
+              </div>
+            </div>
+            <label class="drop-zone" for="imageUpload">
+              <input id="imageUpload" type="file" accept="image/png,image/jpeg">
+              <strong>Select a medical image</strong>
+              <small>Use clear lighting. Do not rely on this tool for diagnosis.</small>
+            </label>
+            <div class="preview-box image-preview" id="imagePreview">No image uploaded yet.</div>
+            <button class="secondary-btn full-width" id="analyzeImageBtn">Analyze Image</button>
+            <div class="analysis-output" id="imageSummary">
+              <strong>Placeholder analysis</strong>
+              <p>The app can preview images and show safe next-step guidance without making a diagnosis.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="chatbot">
+        <div class="section-heading">
+          <p class="eyebrow">AI Medical Chatbot</p>
+          <h2>Ask safe health questions</h2>
+          <p>Responses are educational, uncertainty-aware, and designed to encourage appropriate professional care.</p>
+        </div>
+        <div class="chat-shell glass-panel">
+          <div class="chat-disclaimer">
+            <strong>Healthcare disclaimer:</strong> This chatbot does not diagnose, prescribe, or replace doctors. For emergencies, call local emergency services immediately.
+          </div>
+          <div class="chat-suggestions" aria-label="Example chatbot questions">
+            <button type="button" class="suggestion-chip" data-chat-prompt="I have fever and cough. What should I monitor?">Fever and cough</button>
+            <button type="button" class="suggestion-chip" data-chat-prompt="Can you explain a blood test report?">Report explanation</button>
+            <button type="button" class="suggestion-chip danger-chip" data-chat-prompt="I have chest pain and breathing difficulty">Emergency example</button>
+          </div>
+          <div class="chat-window" id="chatWindow" aria-live="polite">
+            <div class="chat-bubble bot">
+              Hello, I am MediNova. Ask me about symptoms, reports, wellness, or what to discuss with a clinician.
+            </div>
+          </div>
+          <form class="chat-input-row" id="chatForm">
+            <input id="chatInput" type="text" placeholder="Ask a health question..." autocomplete="off">
+            <button class="primary-btn" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="page-section" id="emergency">
+        <div class="section-heading">
+          <p class="eyebrow">Emergency Alerts</p>
+          <h2>Red-flag detection</h2>
+          <p>Type a concern below. The app highlights urgent warning phrases that require immediate help.</p>
+        </div>
+        <div class="glass-panel emergency-panel">
+          <textarea id="emergencyInput" rows="5" placeholder="Example: chest pain and breathing difficulty"></textarea>
+          <button class="primary-btn" id="emergencyCheckBtn">Check Urgency</button>
+          <div class="emergency-result" id="emergencyResult">
+            <strong>No emergency check run yet.</strong>
+            <p>Red flags include chest pain, breathing difficulty, severe bleeding, unconsciousness, and stroke symptoms.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="about">
+        <div class="section-heading">
+          <p class="eyebrow">About</p>
+          <h2>How this application is built</h2>
+          <p>A professional, beginner-friendly frontend project prepared for a concise presentation.</p>
+        </div>
+        <div class="about-grid">
+          <article class="glass-panel about-card">
+            <h3>Technologies Used</h3>
+            <p>HTML structures the dashboard, CSS creates the responsive futuristic healthcare theme, and JavaScript powers navigation, chatbot logic, uploads, previews, and safety checks.</p>
+          </article>
+          <article class="glass-panel about-card">
+            <h3>AI Logic and Model/API</h3>
+            <p>This version uses frontend rule-based AI chatbot logic. It does not call a live medical model or external API. A real deployment should use a reviewed medical safety layer, privacy controls, and clinician-approved content.</p>
+          </article>
+          <article class="glass-panel about-card">
+            <h3>Safety Features</h3>
+            <p>Includes disclaimers, uncertainty language, privacy notices, non-diagnostic guidance, and emergency red-flag detection.</p>
+          </article>
+          <article class="glass-panel about-card">
+            <h3>Safe Workflow</h3>
+            <p>User input is checked for emergency terms first, then matched to educational guidance. Upload previews stay local in this frontend application, and all outputs encourage clinician review when needed.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="demoModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeDemoModal" type="button" aria-label="Close demo guide">x</button>
+      <h2>2 Minute 45 Second Demo Guide</h2>
+      <ol>
+        <li><strong>0:00-0:25:</strong> Introduce MediNova and the responsible AI healthcare dashboard.</li>
+        <li><strong>0:25-0:55:</strong> Show the AI chatbot, disclaimer, typing animation, and a patient-friendly answer.</li>
+        <li><strong>0:55-1:25:</strong> Run the symptom checker and explain that suggestions are educational, not a diagnosis.</li>
+        <li><strong>1:25-1:50:</strong> Enter a red-flag symptom and show "Seek immediate medical attention."</li>
+        <li><strong>1:50-2:25:</strong> Upload a PDF/image report, preview it, and generate a simple summary.</li>
+        <li><strong>2:25-2:45:</strong> Explain HTML, CSS, JavaScript, frontend AI logic, privacy, and safe model/API limitations.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
